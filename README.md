@@ -1,33 +1,45 @@
-# LifeOS — Phase 1
+# LifeOS
 
-A responsive, local-first React + TypeScript prototype of LifeOS, the personal life management platform.
+**Your life. One app.**
 
-## Getting started
+A responsive React + TypeScript + Vite **local-first prototype** exploring the LifeOS personal management platform.
 
-Requires Node.js 20+.
+## Run locally
+
+Node.js 20+ required.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open the Vite URL shown in the terminal. To build: `npm run build`.
+Build with `npm run build`.
 
-## Implemented
+## Features by development phase
 
-- Dashboard with upcoming events and task summaries
-- Calendar with dated events
-- Tasks and shopping lists with completion tracking
-- Contacts and birthday dates
-- Document reference records (metadata, not uploaded files)
-- Universal search across modules (Ctrl/Cmd + K)
-- Light/dark mode and responsive navigation
-- Local browser persistence and JSON backup import/export
+| Phase | Implemented in this prototype | Not yet implemented |
+| --- | --- | --- |
+| 1 — Foundation | Dashboard, events calendar, tasks, shopping lists, people, document references, search, theme, JSON backups | Authentication, cloud sync, shared accounts, notifications |
+| 2 — Money & Home | Manual income/expenses, budgets, savings target, category breakdown, household records, renewal dates | Bank sync, secure financial account connections, cash-flow forecasting |
+| 3 — Food & Fitness | Food diary, calories/protein, activity and step logging, daily goals | Apple Health/Health Connect, recipes, meal planning, grocery linking |
+| 4 — Connected Life | Dated memory timeline, On This Day, household profile records | Actual photo storage, social integrations, multi-user accounts, external calendar sync |
+| 5 — Intelligence | Deterministic cross-module insights, goals and progress tracking | Conversational AI, automation engine, proactive push notifications |
 
-## Limitations
+The new modules are accessible from the desktop sidebar or mobile module selector.
 
-**Prototype only.** No login, cloud sync, shared households, real push notifications or actual document uploads. Data is stored unencrypted in your browser's localStorage. Do not enter sensitive personal, financial or medical information. Banking, social and health integrations are future phases.
+## Important privacy warning
 
-## Next steps
+**This is not production-ready.** All information is stored in the browser's unencrypted `localStorage`, separately by module. Do not enter confidential, medical, financial or other sensitive real-world information. Data does not synchronise between devices. The household records are not authenticated accounts. Document records are metadata only. No bank, social, health or AI services are connected.
 
-Add authentication, hosted database, household-level permissions, cloud sync, automated tests and real notification delivery before treating this as a production application.
+## Production roadmap / blockers
+
+1. Move data into a secured backend with per-user access controls and audit logs.
+2. Add authentication, household permissions, secure uploads, backup/export and sync.
+3. Add automated tests, CI, accessibility and cross-browser QA.
+4. Implement notifications and calendar synchronisation.
+5. Integrate regulated Open Banking, health and photo services only with explicit consent and provider approval.
+6. Add a permission-scoped server-side AI assistant with confirmation before writes.
+
+## Architecture note
+
+Current modules are independent local-first prototypes in `src/Phase2.tsx` through `src/Phase5.tsx`. This is an incremental UI and domain-model exploration, **not** a completed production implementation of all roadmap phases.
