@@ -43,3 +43,9 @@ The new modules are accessible from the desktop sidebar or mobile module selecto
 ## Architecture note
 
 Current modules are independent local-first prototypes in `src/Phase2.tsx` through `src/Phase5.tsx`. This is an incremental UI and domain-model exploration, **not** a completed production implementation of all roadmap phases.
+
+## Supabase foundation (in progress)
+
+The app now has an authentication gate, a Supabase client, a per-user `records` table migration with RLS, and a cloud-records API wrapper. See [deployment instructions](docs/DEPLOYMENT.md).
+
+**Not yet ready for public users:** Existing module data is still stored in browser localStorage and is not account-scoped. This can expose prior local data to a different person using the same browser. Do not deploy to the public or enter sensitive information until all modules use authenticated cloud records, cross-account isolation is tested, and the launch checklist is complete.
