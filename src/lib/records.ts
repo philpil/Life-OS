@@ -1,0 +1,7 @@
+import {supabase} from './supabase';
+export type Module='events'|'tasks'|'shopping'|'people'|'documents'|'transactions'|'assets'|'meals'|'activities'|'memories'|'goals';
+export type RecordItem={id:string;module:Module;title:string;data:Record<string,unknown>;created_at:string;updated_at:string};
+export async function listRecords(module:Module):Promise<RecordItem[]>{if(!supabase)throw Error('Supabase is not configured');const{data,error}=await supabase.from('records').select('id,module,title,data,created_at,updated_at').eq('module',module).order('created_at',{ascending:false});if(error)throw error;return data as RecordItem[];}
+export async function createRecord(module:Module,title:string,data:Record<string,unknown>={}){if(!supabase)throw Error('Supabase is not configured');const{data:{user},error:authError}=await supabase.auth.getUser();if(authError||!user)throw Error('Sign in first');const{data:record,error}=await supabase.from('records').insert({owner_id:user.id,module,title,data}).select().single();if(error)throw error;return record as RecordItem;}
+export async function updateRecord(id:string,values:{title?:string;data?:Record<string,unknown>}){if(!supabase)throw Error('Supabase is not configured');const{error}=await supabase.from('records').update(values).eq('id',id);if(error)throw error;}
+export async function deleteRecord(id:string){if(!supabase)throw Error('Supabase is not configured');const{error}=await supabase.from('records').delete().eq('id',id);if(error)throw error;}
